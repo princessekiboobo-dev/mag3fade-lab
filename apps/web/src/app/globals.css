@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 9 9 11;
+  --foreground: 244 245 247;
+  --surface: 17 18 21;
+  --surface-2: 25 26 31;
+  --border: 39 41 48;
+  --muted-foreground: 148 152 162;
+  --positive: 52 211 153;
+  --negative: 248 113 113;
+  --warning: 251 191 36;
+  --primary: 235 237 240;
+  --primary-foreground: 10 10 11;
+  --accent: 39 41 48;
+  --accent-foreground: 244 245 247;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  color-scheme: dark;
+  background-color: rgb(var(--background));
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(52 211 153 / 0.28);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(63 66 75 / 0.8);
+  border-radius: 999px;
+  border: 2px solid rgb(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(92 96 108 / 0.9);
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .panel {
+    @apply rounded-lg border border-border bg-surface shadow-panel;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-border px-5 py-3.5;
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-primary/70;
+  }
+}
+
+/* Lightweight Charts container baseline */
+.tv-lightweight-charts {
+  font-family: inherit !important;
+}

@@ -1,0 +1,22 @@
+{
+  "name": "mag3lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mag3Lab — personal quantitative trading intelligence and research platform.",
+  "workspaces": [
+    "apps/web",
+    "packages/shared-types"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @mag3lab/web",
+    "build": "npm run build --workspace @mag3lab/web",
+    "start": "npm run start --workspace @mag3lab/web",
+    "lint": "npm run lint --workspace @mag3lab/web",
+    "typecheck": "npm run typecheck --workspace @mag3lab/shared-types && npm run typecheck --workspace @mag3lab/web",
+    "test": "npm run test --workspace @mag3lab/web",
+    "test:collector": "python3 -m pytest collector/tests"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

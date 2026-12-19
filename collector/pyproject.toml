@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mag3lab-collector"
+version = "1.0.0"
+description = "Mag3Lab read-only MetaTrader 5 collector for Windows VPS"
+requires-python = ">=3.10"
+dependencies = [
+  "MetaTrader5>=5.0.45; sys_platform == 'win32'",
+]
+
+[project.scripts]
+mag3lab-collector = "mag3lab_collector.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mag3lab_collector*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
